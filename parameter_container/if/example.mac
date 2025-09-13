@@ -1,0 +1,28 @@
+verbose 0
+use_vis 1
+nbeams  10000
+reaction_name   34Ar_a_p
+det_file        atomx.det
+
+simulation_name atomx_{reaction_name}
+
+LKG4Manager/
+    G4OutputFile            data/cssu_{simulation_name}.root
+    VisMode                 {use_vis}
+    ?{use_vis}==1/G4CommandFile           geant4_vis.mac
+    EventCountForMessage    {nbeams}/100
+    DetectorConstruction    {det_file}
+
+NPTool/Reaction/File   inputs/nptool_{reaction_name}.reaction
+
+G4/
+    tracking/verbose {verbose}
+    ?{use_vis}==0/run/beamOn {nbeams}
+
+?true/define_if_true true
+define_if/?true/in_the_middle true
+define_if_true_at_the_end/?true true
+
+?false/xdefine_if_false false
+xdefine_if/?false/in_the_middle false
+xdefine_if_false_at_the_end/?false false
